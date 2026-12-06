@@ -1,0 +1,704 @@
+
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HEXATOMBE.SYS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<button
+    type="button"
+    id="btn-desconectar"
+    onclick="desconectarUsuario()"
+    style="position: fixed; bottom: 16px; right: 16px; z-index: 99999;"
+>
+    DESCONECTAR
+</button>
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HEXATOMBE.SYS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+<div id="login-screen">
+    <h1>HEXATOMBE.SYS</h1>
+
+    <div id="login-form-container">
+        <p>ACESSO RESTRITO // IDENTIFIQUE-SE</p>
+        <form onsubmit="fazerLogin(event)">
+            <input type="email" id="login-email" placeholder="E-MAIL" required>
+            <input type="password" id="login-senha" placeholder="SENHA" required>
+            <button type="submit">ACESSAR SISTEMA</button>
+        </form>
+        <p id="login-erro"></p>
+    </div>
+
+    <div id="recovery-form-container" hidden>
+        <p>REDEFINICAO DE CREDENCIAIS</p>
+        <form onsubmit="salvarNovaSenha(event)">
+            <input type="password" id="nova-senha" placeholder="NOVA SENHA" minlength="6" required>
+            <input type="password" id="confirmar-senha" placeholder="CONFIRMAR NOVA SENHA" minlength="6" required>
+            <button type="submit">SALVAR NOVA SENHA</button>
+        </form>
+        <p id="recovery-erro"></p>
+    </div>
+</div>
+
+<div class="app" hidden>
+
+    <aside class="sidebar">
+        <div class="logo">
+            <h2>HEXATOMBE</h2>
+            <span>SYS.001 // TERMINAL</span>
+        </div>
+
+        <nav>
+            <a href="#" class="active" onclick="mostrarPagina('inicio', this); return false;">INÍCIO</a>
+            <a href="#" onclick="mostrarPagina('bases', this); return false;">BASES</a>
+            <a href="#" onclick="mostrarPagina('participantes', this); return false;">PARTICIPANTES</a>
+            <a href="#" onclick="mostrarPagina('arena', this); return false;">ARENA</a>
+            <a href="#" onclick="mostrarPagina('historico', this); return false;">HISTÓRICO</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            SISTEMA OPERACIONAL<br>
+            VERSÃO 0.2.0
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <span>PAINEL DE CONTROLE</span>
+            <span>HEXATOMBE // ACESSO AUTORIZADO</span>
+        </header>
+
+        <!-- INÍCIO -->
+        <section id="pagina-inicio">
+            <section class="welcome">
+                <p class="subtitle">SISTEMA DE MONITORAMENTO</p>
+                <h1>VISÃO GERAL</h1>
+                <p>Bem-vindo ao terminal de gerenciamento.</p>
+            </section>
+
+<section class="status-grid">
+                <div class="status-card">
+                    <span>DIA ATUAL</span>
+                    <h2 id="inicio-dia-numero">01</h2>
+                    <p id="inicio-dia-texto">PRIMEIRO DIA</p>
+                </div>
+                <div class="status-card">
+                    <span>EQUIPES ATIVAS</span>
+                    <h2 id="inicio-equipes-numero">06</h2>
+                    <p id="inicio-equipes-texto">PARTICIPANTES REGISTRADOS</p>
+                </div>
+                <div class="status-card">
+                    <span>ESTADO DO RITUAL</span>
+                    <h2 id="inicio-ritual-estado">ATIVO</h2>
+                    <p id="inicio-ritual-texto">AGUARDANDO EVENTOS</p>
+                </div>
+            </section>
+
+<section class="activity">
+                <h3>REGISTRO DO SISTEMA</h3>
+                <p>[06:06:06] Núcleo HEXATOMBE.SYS online. Sensores da área ativos.</p>
+                <p>[06:06:06] Arena ativa. Frequências sob vigilância.</p>
+                <p>[06:06:06] Interligando Intenções.</p>
+            </section>
+        </section>
+
+        <!-- BASES -->
+        <section id="pagina-bases" hidden>
+            <section class="welcome">
+                <p class="subtitle">GERENCIAMENTO DE RECURSOS</p>
+                <h1>BASES</h1>
+                <p>Controle de estoque das equipes.</p>
+            </section>
+
+            <section class="bases">
+                <h2>GERENCIAMENTO DE BASES</h2>
+
+                <div class="base-selector">
+                    <label for="seletor-base">EQUIPE SELECIONADA:</label>
+                    <select id="seletor-base" onchange="selecionarBase(this.value)">
+                        <option value="santuario">PECAMINOSOS — SANTUÁRIO</option>
+                        <option value="fazenda">AÇOUGUEIROS — FAZENDA</option>
+                        <option value="circo">EMBARALHADOS — CIRCO</option>
+                        <option value="torre">CRUZADOS — TORRE DO RELÓGIO</option>
+                        <option value="acampamento">PERDIDOS — ACAMPAMENTO</option>
+                        <option value="mansao">PLAYERS — MANSÃO ABANDONADA</option>
+                    </select>
+                </div>
+
+                <div class="base-card">
+                    <h3 id="nome-base">SANTUÁRIO</h3>
+
+                    <p>Águas: <strong id="base-aguas">0</strong></p>
+                    <button onclick="alterarRecursoSelecionado('aguas', 1)">+1 ÁGUA</button>
+                    <button onclick="alterarRecursoSelecionado('aguas', -1)">-1 ÁGUA</button>
+
+                    <p>Comidas: <strong id="base-comidas">0</strong></p>
+                    <button onclick="alterarRecursoSelecionado('comidas', 1)">+1 COMIDA</button>
+                    <button onclick="alterarRecursoSelecionado('comidas', -1)">-1 COMIDA</button>
+
+                    <p>Sucata: <strong id="base-sucata">0</strong></p>
+                    <button onclick="alterarRecursoSelecionado('sucata', 1)">+1 SUCATA</button>
+                    <button onclick="alterarRecursoSelecionado('sucata', -1)">-1 SUCATA</button>
+                </div>
+
+                <!-- MELHORIAS DA MANSÃO -->
+                <section id="painel-melhorias" hidden>
+
+                    <div class="arena-bloco">
+                        <p class="subtitle">PROJETO DE SOBREVIVÊNCIA</p>
+                        <h2>MELHORIAS DA MANSÃO</h2>
+                        <p>
+                            Construa, conserte e fortaleça a base.
+                            Cada tentativa exige sucata e um teste de perícia.
+                        </p>
+
+                        <div class="status-grid">
+                            <div class="status-card">
+                                <span>MELHORIAS CONSTRUÍDAS</span>
+                                <h2 id="total-melhorias">0</h2>
+                            </div>
+                            <div class="status-card">
+                                <span>SOLICITAÇÕES PENDENTES</span>
+                                <h2 id="total-solicitacoes-melhorias">0</h2>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RECURSOS ESPECIAIS -->
+                    <div class="arena-bloco">
+                        <h2>01 // RECURSOS ESPECIAIS</h2>
+                        <p>Materiais encontrados durante a exploração.</p>
+
+                        <div id="lista-recursos-especiais">
+                            <p class="arena-vazio">
+                                CARREGANDO RECURSOS...
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- CATÁLOGO -->
+                    <div class="arena-bloco">
+                        <h2>02 // CATÁLOGO DE MELHORIAS</h2>
+                        <p>
+                            Escolha uma melhoria disponível para tentar construir.
+                        </p>
+
+                        <div id="lista-melhorias">
+                            <p class="arena-vazio">
+                                CARREGANDO MELHORIAS...
+                            </p>
+                        </div>
+                    </div>
+
+<!-- SOLICITAR CONSTRUÇÃO -->
+                    <div class="arena-bloco" id="formulario-melhoria" hidden>
+                        <h2>03 // SOLICITAR CONSTRUÇÃO</h2>
+
+                        <form id="form-solicitar-melhoria" onsubmit="solicitarMelhoria(event)">
+
+                            <input type="hidden" id="melhoria-selecionada">
+
+                            <p>
+                                MELHORIA SELECIONADA:
+                                <strong id="nome-melhoria-selecionada">
+                                    NENHUMA
+                                </strong>
+                            </p>
+
+                            <label>PERSONAGEM RESPONSÁVEL</label>
+                            <select id="personagem-melhoria" required>
+                                <option value="">SELECIONE O PERSONAGEM</option>
+                            </select>
+
+                            <label>PERÍCIA UTILIZADA</label>
+                            <input
+                                type="text"
+                                id="pericia-melhoria"
+                                placeholder="Ex.: Atletismo, Tecnologia..."
+                                required
+                            >
+
+                            <label>DESCRIÇÃO DA TENTATIVA</label>
+                            <textarea
+                                id="descricao-melhoria"
+                                class="campo-grande"
+                                placeholder="Descreva como o personagem pretende construir ou consertar a melhoria..."
+                                required
+                            ></textarea>
+
+                            <div class="form-botoes">
+                                <button type="submit">
+                                    ENVIAR SOLICITAÇÃO
+                                </button>
+
+                                <button type="button"
+                                        onclick="fecharFormularioMelhoria()">
+                                    CANCELAR
+                                </button>
+                            </div>
+                        </form>
+
+                        <form id="form-cadastrar-melhoria" onsubmit="cadastrarMelhoriaCatalogo(event)" hidden>
+                            <h3>NOVA MELHORIA NO CATÁLOGO</h3>
+
+                            <label>NOME DA MELHORIA</label>
+                            <input type="text" id="cadastro-melhoria-nome" placeholder="Ex.: Limpeza da base" required>
+
+                            <label>BENEFÍCIO / DESCRIÇÃO</label>
+                            <textarea id="cadastro-melhoria-descricao" class="campo-grande" placeholder="Ex.: Obrigatório para liberar outras melhorias." required></textarea>
+
+                            <label>CUSTO ÁGUA</label>
+                            <input type="number" id="cadastro-melhoria-aguas" min="0" value="0" required>
+
+                            <label>CUSTO COMIDA</label>
+                            <input type="number" id="cadastro-melhoria-comidas" min="0" value="0" required>
+
+                            <label>CUSTO SUCATA</label>
+                            <input type="number" id="cadastro-melhoria-sucata" min="0" value="1" required>
+
+                            <label>NÍVEL MÁXIMO</label>
+                            <input type="number" id="cadastro-melhoria-max" min="1" value="1" required>
+
+                            <div class="form-botoes">
+                                <button type="submit">CADASTRAR MELHORIA</button>
+                                <button type="button" onclick="fecharFormularioMelhoria()">CANCELAR</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- SOLICITAÇÕES PARA O MESTRE -->
+                    <div class="arena-bloco" id="painel-aprovacao-melhorias" hidden>
+                        <h2>04 // APROVAÇÃO DO MESTRE</h2>
+                        <p>
+                            Analise as tentativas e registre os resultados dos testes.
+                        </p>
+
+                        <div id="lista-solicitacoes-melhorias">
+                            <p class="arena-vazio">
+                                NENHUMA SOLICITAÇÃO PENDENTE.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- HISTÓRICO -->
+                    <div class="arena-bloco">
+                        <h2>05 // HISTÓRICO DE CONSTRUÇÃO</h2>
+
+                        <div id="historico-melhorias">
+                            <p class="arena-vazio">
+                                NENHUMA MELHORIA REGISTRADA.
+                            </p>
+                        </div>
+                    </div>
+
+                </section>
+            </section>
+        </section>
+
+        <!-- PARTICIPANTES -->
+        <section id="pagina-participantes" hidden>
+            <section class="welcome">
+                <p class="subtitle">BANCO DE DADOS // HEXATOMBE</p>
+                <h1>PARTICIPANTES</h1>
+                <p>Registro e gerenciamento de indivíduos.</p>
+            </section>
+
+            <section class="participantes">
+
+                <div class="participantes-header">
+                    <h2>REGISTRO DE PARTICIPANTES</h2>
+                    <button onclick="abrirFormularioParticipante()">+ NOVO PARTICIPANTE</button>
+                </div>
+
+                <div class="participantes-filtros">
+                    <input type="text" id="buscar-participante" placeholder="BUSCAR PARTICIPANTE..." oninput="filtrarParticipantes()">
+
+                    <select id="filtro-equipe" onchange="filtrarParticipantes()">
+                        <option value="todas">TODAS AS EQUIPES</option>
+                        <option value="santuario">PECAMINOSOS</option>
+                        <option value="fazenda">AÇOUGUEIROS</option>
+                        <option value="circo">EMBARALHADOS</option>
+                        <option value="torre">CRUZADOS</option>
+                        <option value="acampamento">PERDIDOS</option>
+                        <option value="mansao">MANSÃO</option>
+                    </select>
+
+                    <select id="filtro-tipo" onchange="filtrarParticipantes()">
+                        <option value="todos">TODOS OS TIPOS</option>
+                        <option value="NPC">NPCs</option>
+                        <option value="PLAYER">PLAYERS</option>
+                    </select>
+                </div>
+
+                <div id="formulario-participante" hidden>
+                    <h2>NOVO PARTICIPANTE</h2>
+
+                    <form id="form-participante" onsubmit="salvarParticipante(event)">
+                        <label>TIPO DE PARTICIPANTE</label>
+                        <select id="npc-tipo" onchange="alternarTipoCadastro()">
+                            <option value="NPC">NPC — FICHA COMPLETA</option>
+                            <option value="PLAYER">PLAYER — SOMENTE NOME</option>
+                        </select>
+
+                        <label>NOME</label>
+                        <input type="text" id="npc-nome" required>
+
+                        <div id="campos-npc">
+                            <label>EQUIPE</label>
+                            <select id="npc-equipe">
+                                <option value="santuario">PECAMINOSOS</option>
+                                <option value="fazenda">AÇOUGUEIROS</option>
+                                <option value="circo">EMBARALHADOS</option>
+                                <option value="torre">CRUZADOS</option>
+                                <option value="acampamento">PERDIDOS</option>
+                                <option value="mansao">MANSÃO</option>
+                            </select>
+
+                            <label>TRILHA</label>
+                            <input type="text" id="npc-trilha">
+
+                            <label>NEX (%)</label>
+                            <input type="number" id="npc-nex" min="0" max="99" value="0">
+                        </div>
+
+                        <p id="aviso-player" class="aviso-player" hidden>
+                            PERSONAGEM DE JOGADOR: SOMENTE O NOME SERÁ CADASTRADO.
+                        </p>
+
+                        <div class="form-botoes">
+                            <button type="submit">SALVAR PARTICIPANTE</button>
+                            <button type="button" onclick="fecharFormularioParticipante()">CANCELAR</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div id="lista-participantes"></div>
+
+                <!-- FICHA NPC -->
+                <div id="ficha-participante" hidden>
+                    <button onclick="fecharFichaParticipante()">← VOLTAR PARA PARTICIPANTES</button>
+
+                    <div class="ficha-header">
+                        <p>REGISTRO INDIVIDUAL // HEXATOMBE</p>
+                        <h1 id="ficha-nome">NOME DO PARTICIPANTE</h1>
+                        <p id="ficha-equipe">EQUIPE</p>
+                    </div>
+
+                    <div class="ficha-abas">
+                        <button type="button" class="aba-ficha ativa" onclick="trocarAbaFicha('dados', this)">DADOS</button>
+                        <button type="button" class="aba-ficha" onclick="trocarAbaFicha('atributos', this)">ATRIBUTOS</button>
+                        <button type="button" class="aba-ficha" onclick="trocarAbaFicha('pericias', this)">PERÍCIAS</button>
+                        <button type="button" class="aba-ficha" onclick="trocarAbaFicha('habilidades', this)">HABILIDADES</button>
+                        <button type="button" class="aba-ficha" onclick="trocarAbaFicha('rituais', this)">RITUAIS</button>
+                        <button type="button" class="aba-ficha" onclick="trocarAbaFicha('combate', this)">COMBATE</button>
+                        <button type="button" class="aba-ficha" onclick="trocarAbaFicha('aparencia', this)">APARÊNCIA</button>
+                        <button type="button" class="aba-ficha" onclick="trocarAbaFicha('anotacoes', this)">ANOTAÇÕES</button>
+                    </div>
+
+                    <div class="conteudo-aba" id="aba-dados">
+                        <h2>DADOS GERAIS</h2>
+                        <div class="ficha-dados">
+                            <div><label>NOME</label><input type="text" id="editar-nome" required></div>
+                            <div>
+                                <label>EQUIPE</label>
+                                <select id="editar-equipe">
+                                    <option value="santuario">PECAMINOSOS</option>
+                                    <option value="fazenda">AÇOUGUEIROS</option>
+                                    <option value="circo">EMBARALHADOS</option>
+                                    <option value="torre">CRUZADOS</option>
+                                    <option value="acampamento">PERDIDOS</option>
+                                    <option value="mansao">MANSÃO</option>
+                                </select>
+                            </div>
+                            <div><label>TRILHA</label><input type="text" id="editar-trilha"></div>
+                            <div><label>NEX (%)</label><input type="number" id="editar-nex" min="0" max="99"></div>
+                            <div><label>PV</label><input type="number" id="editar-pv" min="0"></div>
+                            <div><label>PE</label><input type="number" id="editar-pe" min="0"></div>
+                            <div><label>SAN</label><input type="number" id="editar-san" min="0"></div>
+                        </div>
+                    </div>
+
+                    <div class="conteudo-aba" id="aba-atributos" hidden>
+                        <h2>ATRIBUTOS</h2>
+                        <div class="ficha-atributos">
+                            <div class="campo-atributo"><label>AGILIDADE</label><input type="number" id="atributo-agi" min="0" max="5"></div>
+                            <div class="campo-atributo"><label>FORÇA</label><input type="number" id="atributo-for" min="0" max="5"></div>
+                            <div class="campo-atributo"><label>INTELECTO</label><input type="number" id="atributo-int" min="0" max="5"></div>
+                            <div class="campo-atributo"><label>PRESENÇA</label><input type="number" id="atributo-pre" min="0" max="5"></div>
+                            <div class="campo-atributo"><label>VIGOR</label><input type="number" id="atributo-vig" min="0" max="5"></div>
+                        </div>
+                    </div>
+
+                    <div class="conteudo-aba" id="aba-pericias" hidden>
+                        <h2>PERÍCIAS</h2>
+                        <p>ESCREVA UMA PERÍCIA POR LINHA.</p>
+                        <textarea id="campo-pericias" class="campo-grande" placeholder="Luta +10&#10;Pontaria +5&#10;Percepção +5"></textarea>
+                    </div>
+
+                    <div class="conteudo-aba" id="aba-habilidades" hidden>
+                        <h2>HABILIDADES</h2>
+                        <p>REGISTRE AS HABILIDADES, PODERES E CARACTERÍSTICAS.</p>
+                        <textarea id="campo-habilidades" class="campo-grande" placeholder="Nome da habilidade — descrição"></textarea>
+                    </div>
+
+                    <div class="conteudo-aba" id="aba-rituais" hidden>
+                        <h2>RITUAIS</h2>
+                        <p>REGISTRE UM RITUAL POR LINHA.</p>
+                        <textarea id="campo-rituais" class="campo-grande" placeholder="Nome — elemento — círculo — custo — efeito"></textarea>
+                    </div>
+
+                    <div class="conteudo-aba" id="aba-combate" hidden>
+                        <h2>COMBATE</h2>
+                        <label>DEFESA</label>
+                        <input type="number" id="combate-defesa" min="0">
+                        <label>ATAQUES E ARMAS</label>
+                        <textarea id="combate-ataques" class="campo-grande" placeholder="Arma — teste — dano — alcance"></textarea>
+                        <label>RESISTÊNCIAS</label>
+                        <textarea id="combate-resistencias" class="campo-grande"></textarea>
+                        <label>VULNERABILIDADES</label>
+                        <textarea id="combate-vulnerabilidades" class="campo-grande"></textarea>
+                    </div>
+
+                    <div class="conteudo-aba" id="aba-aparencia" hidden>
+                        <h2>APARÊNCIA</h2>
+                        <label>IMAGEM DE REFERÊNCIA</label>
+                        <input type="file" id="imagem-aparencia" accept="image/*">
+                        <img id="preview-aparencia" hidden alt="Imagem de aparência do participante">
+                        <label>DESCRIÇÃO FÍSICA</label>
+                        <textarea id="descricao-aparencia" class="campo-grande" placeholder="Descreva a aparência do participante..."></textarea>
+                    </div>
+
+                    <div class="conteudo-aba" id="aba-anotacoes" hidden>
+                        <h2>ANOTAÇÕES</h2>
+                        <textarea id="campo-anotacoes" class="campo-grande" placeholder="História, personalidade, observações..."></textarea>
+                    </div>
+
+                    <button class="botao-salvar-ficha" onclick="salvarFichaParticipante()">SALVAR FICHA COMPLETA</button>
+                </div>
+
+                <!-- EVOLUÇÃO INDIVIDUAL -->
+                <div id="painel-evolucao" hidden>
+
+                    <button type="button" onclick="fecharPainelEvolucao()">← VOLTAR PARA PARTICIPANTES</button>
+
+                    <div class="ficha-header">
+                        <p>REGISTRO DE PROGRESSÃO // HEXATOMBE</p>
+                        <h1 id="evolucao-nome">NOME DO PARTICIPANTE</h1>
+                        <p id="evolucao-tipo">TIPO DE PARTICIPANTE</p>
+                    </div>
+
+                    <div class="arena-bloco">
+                        <h2>01 // ATRIBUTOS DE PROGRESSÃO</h2>
+                        <p>Atualize os valores conforme a evolução do personagem.</p>
+
+                        <div class="ficha-dados">
+                            <div><label>NEX (%)</label><input type="number" id="evolucao-nex" min="0" max="99"></div>
+                            <div><label>PV</label><input type="number" id="evolucao-pv" min="0"></div>
+                            <div><label>PE</label><input type="number" id="evolucao-pe" min="0"></div>
+                            <div><label>SAN</label><input type="number" id="evolucao-san" min="0"></div>
+                        </div>
+                    </div>
+
+                    <div class="arena-bloco">
+                        <h2>02 // ATRIBUTOS</h2>
+                        <div class="ficha-atributos">
+                            <div class="campo-atributo"><label>AGILIDADE</label><input type="number" id="evolucao-agi" min="0" max="5"></div>
+                            <div class="campo-atributo"><label>FORÇA</label><input type="number" id="evolucao-for" min="0" max="5"></div>
+                            <div class="campo-atributo"><label>INTELECTO</label><input type="number" id="evolucao-int" min="0" max="5"></div>
+                            <div class="campo-atributo"><label>PRESENÇA</label><input type="number" id="evolucao-pre" min="0" max="5"></div>
+                            <div class="campo-atributo"><label>VIGOR</label><input type="number" id="evolucao-vig" min="0" max="5"></div>
+                        </div>
+                    </div>
+
+                    <div class="arena-bloco">
+                        <h2>03 // PERÍCIAS</h2>
+                        <p>Uma perícia por linha.</p>
+                        <textarea id="evolucao-pericias" class="campo-grande" placeholder="Luta +10&#10;Pontaria +5"></textarea>
+                    </div>
+
+                    <div class="arena-bloco">
+                        <h2>04 // HABILIDADES E PODERES</h2>
+                        <textarea id="evolucao-habilidades" class="campo-grande" placeholder="Registre as novas habilidades, poderes e características..."></textarea>
+                    </div>
+
+                    <div class="arena-bloco">
+                        <h2>05 // RITUAIS</h2>
+                        <textarea id="evolucao-rituais" class="campo-grande" placeholder="Registre os rituais adquiridos ou modificados..."></textarea>
+                    </div>
+
+                    <div class="arena-bloco">
+                        <h2>06 // REGISTRO DA EVOLUÇÃO</h2>
+                        <label>DESCRIÇÃO DA ALTERAÇÃO</label>
+                        <textarea id="evolucao-descricao" class="campo-grande" placeholder="Ex.: Evoluiu para NEX 15%, recebeu novos pontos de vida e aprendeu um novo ritual..." required></textarea>
+
+                        <button class="botao-salvar-ficha" type="button" onclick="salvarEvolucaoParticipante()">
+                            REGISTRAR EVOLUÇÃO
+                        </button>
+                    </div>
+
+                    <div class="arena-bloco">
+                        <h2>07 // HISTÓRICO DE EVOLUÇÕES</h2>
+                        <p>Registros anteriores deste participante.</p>
+
+                        <div id="lista-evolucoes" class="arena-lista">
+                            <p class="arena-vazio">NENHUMA EVOLUÇÃO REGISTRADA.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+        </section>
+
+        <!-- ARENA -->
+        <section id="pagina-arena" hidden>
+            <section class="welcome">
+                <p class="subtitle">SISTEMA DE CONFRONTOS</p>
+                <h1>ARENA</h1>
+                <p>Gerenciamento de combates e guerras de intenção.</p>
+            </section>
+
+            <section class="arena-painel">
+
+                <div class="arena-bloco">
+                    <h2>01 // CONFIGURAR CONFRONTO</h2>
+
+                    <label>NOME DO CONFRONTO</label>
+                    <input type="text" id="arena-titulo" placeholder="Ex.: O confronto no Santuário">
+
+                    <div class="arena-equipes">
+                        <div>
+                            <label>EQUIPE A</label>
+                            <select id="arena-equipe-a" onchange="atualizarSelecaoArena()">
+                                <option value="santuario">PECAMINOSOS</option>
+                                <option value="fazenda">AÇOUGUEIROS</option>
+                                <option value="circo">EMBARALHADOS</option>
+                                <option value="torre">CRUZADOS</option>
+                                <option value="acampamento">PERDIDOS</option>
+                                <option value="mansao">MANSÃO</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label>EQUIPE B</label>
+                            <select id="arena-equipe-b" onchange="atualizarSelecaoArena()">
+                                <option value="fazenda">AÇOUGUEIROS</option>
+                                <option value="santuario">PECAMINOSOS</option>
+                                <option value="circo">EMBARALHADOS</option>
+                                <option value="torre">CRUZADOS</option>
+                                <option value="acampamento">PERDIDOS</option>
+                                <option value="mansao">MANSÃO</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button onclick="criarConfronto()">CRIAR CONFRONTO</button>
+                </div>
+
+                <div id="arena-confronto" hidden>
+
+                    <div class="arena-bloco">
+                        <div class="arena-titulo-linha">
+                            <div>
+                                <p class="subtitle">CONFRONTO ATUAL</p>
+                                <h2 id="arena-nome-confronto">NOVO CONFRONTO</h2>
+                            </div>
+                            <span id="arena-status" class="arena-status">EM ANDAMENTO</span>
+                        </div>
+
+                        <h3>COMBATENTES</h3>
+
+                        <div class="arena-adicionar">
+                            <div>
+                                <label>ADICIONAR NPC DA EQUIPE</label>
+                                <select id="arena-selecionar-npc"></select>
+                            </div>
+                            <button onclick="adicionarNPC()">+ ADICIONAR NPC</button>
+                        </div>
+
+                        <div class="arena-adicionar">
+                            <div>
+                                <label>ADICIONAR PERSONAGEM DE JOGADOR</label>
+                                <select id="arena-selecionar-player"></select>
+                            </div>
+                            <button onclick="adicionarPlayer()">+ ADICIONAR PLAYER</button>
+                        </div>
+
+                        <div id="arena-lista-combatentes" class="arena-lista">
+                            <p class="arena-vazio">NENHUM COMBATENTE ADICIONADO.</p>
+                        </div>
+                    </div>
+
+                    <div class="arena-bloco">
+                        <h2>02 // ORDEM DE INICIATIVA</h2>
+                        <p>Defina a iniciativa de cada combatente. A ordem será atualizada automaticamente.</p>
+                        <div id="arena-iniciativa" class="arena-iniciativa">
+                            <p class="arena-vazio">AGUARDANDO COMBATENTES.</p>
+                        </div>
+                    </div>
+
+                    <div class="arena-bloco">
+                        <h2>03 // GUERRA DE INTENÇÃO</h2>
+                        <p>Vincule um NPC a um personagem de jogador.</p>
+
+                        <div class="arena-intencao-form">
+                            <div>
+                                <label>NPC</label>
+                                <select id="intencao-npc"></select>
+                            </div>
+                            <div>
+                                <label>PERSONAGEM DO JOGADOR</label>
+                                <select id="intencao-player"></select>
+                            </div>
+                            <button onclick="adicionarIntencao()">VINCULAR</button>
+                        </div>
+
+                        <div id="lista-intencoes" class="arena-lista">
+                            <p class="arena-vazio">NENHUMA INTENÇÃO VINCULADA.</p>
+                        </div>
+                    </div>
+
+                    <div class="arena-acoes">
+                        <button class="botao-salvar-ficha" onclick="salvarConfronto()">SALVAR CONFRONTO</button>
+                        <button onclick="encerrarConfronto()">ENCERRAR CONFRONTO</button>
+                        <button onclick="novoConfronto()">ABANDONAR E CRIAR OUTRO</button>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- HISTÓRICO -->
+        <section id="pagina-historico" hidden>
+            <section class="welcome">
+                <p class="subtitle">REGISTROS ARQUIVADOS</p>
+                <h1>HISTÓRICO</h1>
+                <p>Confrontos registrados na Arena.</p>
+            </section>
+
+            <div id="lista-historico" class="arena-lista">
+                <p class="arena-vazio">NENHUM CONFRONTO REGISTRADO.</p>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="script.js"></script>
+</body>
+</html>
+
